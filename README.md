@@ -10,7 +10,7 @@
 
 Élève ingénieur en dernière année d'un double diplôme, **Data Science** à ESPRIT et **Interaction Personnes-Systèmes** à l'ENSIM. Je travaille sur toute la chaîne de la donnée, de la collecte à la mise en production de modèles, avec le souci de rendre ces modèles utilisables par les personnes qui en ont besoin.
 
-Je cherche un **stage de fin d'études de 6 mois en Data Science, Machine Learning ou NLP**, à partir de **mars 2027**, en France ou au Canada.
+Je cherche un **stage de fin d'études de 6 mois en Data Science, Machine Learning ou NLP**, à partir de **mars 2027**, en France.
 
 <br/>
 
