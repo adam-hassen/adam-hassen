@@ -112,7 +112,7 @@ CSS = (":root{--card:#FFFFFF;--line:#E1E6EF;--soft:#F5F7FB;--ink:#0F172A;--body:
        f".kl{{fill:var(--body);font:500 13.5px {FONT}}}"
        f".ax{{fill:var(--muted);font:400 12.5px {FONT}}}"
        f".val{{fill:var(--ink);font:600 13px {FONT};font-variant-numeric:tabular-nums}}"
-       f".repo{{fill:var(--ink);font:500 13px {MONO}}}"
+       f".repo{{fill:var(--ink);font:500 12.5px {MONO}}}"
        f".lg{{fill:var(--body);font:500 13.5px {FONT}}}"
        f".lp{{fill:var(--muted);font:400 13px {FONT};font-variant-numeric:tabular-nums}}"
        ".col{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}"
@@ -156,7 +156,7 @@ def tw(t, k):
 def dashboard(u):
     cc = u["contributionsCollection"]
     cal = cc["contributionCalendar"]
-    days = [d for wk in cal["weeks"] for d in wk["contributionDays"]]
+    days = [d for wk in cal["weeks"] for d in wk["contributionDays"]][-365:]
     total = cal["totalContributions"]
     commits = cc["totalCommitContributions"]
     active = sum(1 for d in days if d["contributionCount"])
@@ -214,11 +214,11 @@ def dashboard(u):
     b.append(f'<text class="sub" x="32" y="470">commits sur 12 mois</text>')
     if by:
         rmax = max(c for _, c in by) or 1
-        bx0, bx1 = 190, 420
+        bx0, bx1 = 236, 396
         for i, (n, c) in enumerate(by):
             y = 494 + i * 30
             w = max(4, (bx1 - bx0) * c / rmax)
-            b.append(f'<text class="repo in" style="animation-delay:{.4 + i*.06:.2f}s" x="32" y="{y+12}">{e(n[:20])}</text>'
+            b.append(f'<text class="repo in" style="animation-delay:{.4 + i*.06:.2f}s" x="32" y="{y+12}">{e(n if len(n) <= 24 else n[:23] + "…")}</text>'
                      f'<rect class="row" style="animation-delay:{.45 + i*.06:.2f}s" x="{bx0}" y="{y}" width="{w:.1f}" height="16" rx="4" fill="var(--acc)"/>'
                      f'<text class="val in" style="animation-delay:{.8 + i*.06:.2f}s" x="{bx0 + w + 8:.1f}" y="{y+12.5}">{c}</text>')
     b.append(f'<line x1="452" x2="452" y1="436" y2="676" stroke="var(--line)"/>')
