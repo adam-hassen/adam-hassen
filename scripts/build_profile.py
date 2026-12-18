@@ -285,44 +285,75 @@ def parcours():
 
 
 # ─────────────────────────────── COMPÉTENCES ───────────────────────────────
+import json as _json
+
+ICON_LIB = _json.load(open(os.path.join(os.path.dirname(__file__), "icons.json"), encoding="utf-8"))
+
+# (libellé, logo ou None)
 SKILLS = [
-    ("Machine learning", ["Python", "Pandas", "NumPy", "scikit-learn", "PyTorch", "TensorFlow", "Séries temporelles", "Traitement du signal"]),
-    ("NLP et IA générative", ["Transformers", "FinBERT", "Fine-tuning LoRA", "RAG", "Ollama", "Qwen", "Llama"]),
-    ("Data engineering", ["SQL", "PostgreSQL", "Parquet", "GitHub Actions", "Docker", "Streamlit", "Power BI"]),
-    ("Statistiques", ["Actuariat vie et non-vie", "Solvabilité", "Monte-Carlo"]),
-    ("Développement", ["Java", "C#", "C++", "Angular", "Node.js", "Next.js", "Kotlin"]),
+    ("Machine learning", [("Python", "python"), ("Pandas", "pandas"), ("NumPy", "numpy"), ("scikit-learn", "sklearn"),
+                          ("PyTorch", "pytorch"), ("TensorFlow", "tensorflow"), ("SciPy", "scipy"), ("Jupyter", "jupyter"),
+                          ("Séries temporelles", None), ("Traitement du signal", None)]),
+    ("NLP et IA générative", [("Transformers", "hf"), ("Ollama", "ollama"), ("Llama", "meta"), ("FinBERT", None),
+                              ("Fine-tuning LoRA", None), ("RAG", None), ("Qwen", None)]),
+    ("Data engineering", [("PostgreSQL", "postgres"), ("MySQL", "mysql"), ("Parquet", "parquet"), ("GitHub Actions", "gha"),
+                          ("Docker", "docker"), ("Streamlit", "streamlit"), ("Git", "git"), ("Power BI", None)]),
+    ("Statistiques", [("Actuariat vie et non-vie", None), ("Solvabilité", None), ("Monte-Carlo", None)]),
+    ("Développement", [("Java", "java"), ("C# et .NET", "dotnet"), ("C++", "cpp"), ("Angular", "angular"),
+                       ("Node.js", "node"), ("Next.js", "next"), ("Kotlin", "kotlin")]),
 ]
 
 
+def _lum(hexc):
+    r, g, b = (int(hexc[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    f = lambda c: c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4
+    return .2126 * f(r) + .7152 * f(g) + .0722 * f(b)
+
+
 def skills():
+    used = {k for _, items in SKILLS for _, k in items if k}
     css = (".tag{fill:var(--soft);stroke:var(--line)}"
            ".tt{fill:var(--ink);font:500 14px " + SANS + "}"
            ".lab{fill:var(--ink);font:650 15.5px " + SANS + "}")
-    x0, x1, th, gap = 232, W - 32, 32, 8
+    dark = []
+    for k in used:
+        hx = ICON_LIB[k]["hex"]
+        css += f".i-{k}{{fill:{hx}}}"
+        if _lum(hx) < .09:
+            dark.append(f".i-{k}{{fill:var(--ink)}}")
+        if _lum(hx) > .55:  # trop clair sur fond blanc
+            css += f".i-{k}{{stroke:#8a6d00;stroke-width:.6px}}"
+    css += "@media (prefers-color-scheme:dark){" + "".join(dark) + "}"
+    tw = lambda t: sum(14 * (0.68 if c.isupper() else 0.33 if c in "il.,-" else 0.54) for c in t)
+    x0, x1, th, gap = 232, W - 32, 34, 8
     b, y = [], 32
     for r, (label, items) in enumerate(SKILLS):
         rows, x, ty = [], x0, y
-        for t in items:
-            w = sum(14 * (0.68 if c.isupper() else 0.33 if c in "il.,-" else 0.54) for c in t) + 26
+        for t, k in items:
+            w = tw(t) + (26 if not k else 50)
             if x + w > x1:
                 x, ty = x0, ty + th + gap
-            rows.append((x, ty, w, t))
+            rows.append((x, ty, w, t, k))
             x += w + gap
         row_h = ty + th - y
         d = .1 + r * .12
         b.append(f'<g class="in" style="animation-delay:{d:.2f}s">'
                  f'<rect x="32" y="{y + row_h/2 - 9:.0f}" width="3" height="18" rx="1.5" fill="var(--acc)"/>'
                  f'<text class="lab" x="46" y="{y + row_h/2 + 5.5:.0f}">{e(label)}</text>')
-        for (tx, tyy, w, t) in rows:
-            b.append(f'<rect class="tag" x="{tx:.0f}" y="{tyy}" width="{w:.0f}" height="{th}" rx="8"/>'
-                     f'<text class="tt" x="{tx + 13:.0f}" y="{tyy + 21}">{e(t)}</text>')
+        for (tx, tyy, w, t, k) in rows:
+            b.append(f'<rect class="tag" x="{tx:.0f}" y="{tyy}" width="{w:.0f}" height="{th}" rx="9"/>')
+            if k:
+                b.append(f'<path class="i-{k}" transform="translate({tx+12:.0f} {tyy+8}) scale(.75)" d="{ICON_LIB[k]["path"]}"/>')
+                b.append(f'<text class="tt" x="{tx + 38:.0f}" y="{tyy + 22}">{e(t)}</text>')
+            else:
+                b.append(f'<text class="tt" style="fill:var(--body)" x="{tx + 13:.0f}" y="{tyy + 22}">{e(t)}</text>')
         b.append("</g>")
         y += row_h + 22
         if r < len(SKILLS) - 1:
             b.append(f'<line x1="32" x2="{W-32}" y1="{y - 11}" y2="{y - 11}" stroke="var(--line)"/>')
     H = y + 10
     write("competences.svg", svg(W, H, frame(H) + "".join(b),
-          "Compétences. " + " ".join(f"{l} : {', '.join(i)}." for l, i in SKILLS), css))
+          "Compétences. " + " ".join(f"{l} : {', '.join(t for t, _ in i)}." for l, i in SKILLS), css))
 
 
 # ─────────────────────────────── BOUTONS DE CONTACT ───────────────────────────────
