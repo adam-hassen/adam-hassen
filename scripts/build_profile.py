@@ -114,7 +114,7 @@ def header():
     sx = ph[-1][0]
     ex, ey = pf[-1]
     grid = "".join(f'<line x1="{gx0}" x2="{gx1}" y1="{gy0 + (gy1-gy0)*i/2:.0f}" y2="{gy0 + (gy1-gy0)*i/2:.0f}" stroke="var(--line)"/>' for i in range(3))
-    facts = [("loc", "Le Mans, France"), ("ok", "Disponible en mars 2027"), ("lang", "Français, anglais, arabe")]
+    facts = [("loc", "Le Mans, France"), ("ok", "Disponible en mars 2027"), ("lang", "Français, anglais")]
     icons = {
         "loc": '<path d="M0-7a5 5 0 0 1 5 5c0 4-5 9-5 9s-5-5-5-9a5 5 0 0 1 5-5z" fill="none" stroke="var(--muted)" stroke-width="1.5"/><circle cy="-2" r="1.7" fill="var(--muted)"/>',
         "ok": '<circle r="4" fill="var(--ok)"/><circle class="pulse" r="4" fill="none" stroke="var(--ok)" stroke-width="1.5"/>',
