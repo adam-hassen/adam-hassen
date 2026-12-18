@@ -40,13 +40,7 @@ Je cherche un **stage de fin d'études de 6 mois en Data Science, Machine Learni
 
 ## Compétences
 
-<table>
-  <tr><td width="200"><b>Machine learning</b></td><td>Python, Pandas, NumPy, scikit-learn, PyTorch, TensorFlow, séries temporelles, traitement du signal</td></tr>
-  <tr><td width="200"><b>NLP et IA générative</b></td><td>Transformers, FinBERT, fine-tuning LoRA, Ollama, RAG, Qwen, Llama</td></tr>
-  <tr><td width="200"><b>Data engineering</b></td><td>SQL, PostgreSQL, Parquet, pipelines GitHub Actions, Docker, Streamlit, Power BI</td></tr>
-  <tr><td width="200"><b>Statistiques</b></td><td>Actuariat vie et non-vie, Solvabilité, méthodes de Monte-Carlo</td></tr>
-  <tr><td width="200"><b>Développement</b></td><td>Java, C#, C++, Angular, Node.js, Next.js, Kotlin</td></tr>
-</table>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/competences-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/competences-light.svg"/><img src="./assets/competences-light.svg" width="100%" alt="Compétences. Machine learning : Python, Pandas, NumPy, scikit-learn, PyTorch, TensorFlow, séries temporelles, traitement du signal. NLP et IA générative : Transformers, FinBERT, fine-tuning LoRA, RAG, Ollama, Qwen, Llama. Data engineering : SQL, PostgreSQL, Parquet, GitHub Actions, Docker, Streamlit, Power BI. Statistiques : actuariat vie et non-vie, Solvabilité, Monte-Carlo. Développement : Java, C#, C++, Angular, Node.js, Next.js, Kotlin."/></picture>
 
 <details>
 <summary><b>Autres projets</b></summary>

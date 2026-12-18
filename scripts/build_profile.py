@@ -284,6 +284,47 @@ def parcours():
           "Expérience : associé technique chez LinqCe (2025–2026), stage ingénieur chez Vermeg (2024–2025), stage chez Aman Bank (2023–2024). Formation : ENSIM (2025–2027), ESPRIT (2021–2026)."))
 
 
+# ─────────────────────────────── COMPÉTENCES ───────────────────────────────
+SKILLS = [
+    ("Machine learning", ["Python", "Pandas", "NumPy", "scikit-learn", "PyTorch", "TensorFlow", "Séries temporelles", "Traitement du signal"]),
+    ("NLP et IA générative", ["Transformers", "FinBERT", "Fine-tuning LoRA", "RAG", "Ollama", "Qwen", "Llama"]),
+    ("Data engineering", ["SQL", "PostgreSQL", "Parquet", "GitHub Actions", "Docker", "Streamlit", "Power BI"]),
+    ("Statistiques", ["Actuariat vie et non-vie", "Solvabilité", "Monte-Carlo"]),
+    ("Développement", ["Java", "C#", "C++", "Angular", "Node.js", "Next.js", "Kotlin"]),
+]
+
+
+def skills():
+    css = (".tag{fill:var(--soft);stroke:var(--line)}"
+           ".tt{fill:var(--ink);font:500 14px " + SANS + "}"
+           ".lab{fill:var(--ink);font:650 15.5px " + SANS + "}")
+    x0, x1, th, gap = 232, W - 32, 32, 8
+    b, y = [], 32
+    for r, (label, items) in enumerate(SKILLS):
+        rows, x, ty = [], x0, y
+        for t in items:
+            w = sum(14 * (0.68 if c.isupper() else 0.33 if c in "il.,-" else 0.54) for c in t) + 26
+            if x + w > x1:
+                x, ty = x0, ty + th + gap
+            rows.append((x, ty, w, t))
+            x += w + gap
+        row_h = ty + th - y
+        d = .1 + r * .12
+        b.append(f'<g class="in" style="animation-delay:{d:.2f}s">'
+                 f'<rect x="32" y="{y + row_h/2 - 9:.0f}" width="3" height="18" rx="1.5" fill="var(--acc)"/>'
+                 f'<text class="lab" x="46" y="{y + row_h/2 + 5.5:.0f}">{e(label)}</text>')
+        for (tx, tyy, w, t) in rows:
+            b.append(f'<rect class="tag" x="{tx:.0f}" y="{tyy}" width="{w:.0f}" height="{th}" rx="8"/>'
+                     f'<text class="tt" x="{tx + 13:.0f}" y="{tyy + 21}">{e(t)}</text>')
+        b.append("</g>")
+        y += row_h + 22
+        if r < len(SKILLS) - 1:
+            b.append(f'<line x1="32" x2="{W-32}" y1="{y - 11}" y2="{y - 11}" stroke="var(--line)"/>')
+    H = y + 10
+    write("competences.svg", svg(W, H, frame(H) + "".join(b),
+          "Compétences. " + " ".join(f"{l} : {', '.join(i)}." for l, i in SKILLS), css))
+
+
 # ─────────────────────────────── BOUTONS DE CONTACT ───────────────────────────────
 ICONS = {
     "mail": '<rect x="-9" y="-6.5" width="18" height="13" rx="2.5" fill="none" stroke="var(--k)" stroke-width="1.7"/>'
@@ -325,6 +366,7 @@ def main():
     for p in PROJECTS:
         project(*p)
     parcours()
+    skills()
     print("Visuels générés dans", os.path.abspath(OUT))
 
 
