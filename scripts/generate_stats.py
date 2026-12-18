@@ -98,7 +98,7 @@ CSS = (":root{--card:#FFFFFF;--line:#E3E8F2;--ink:#111A33;--body:#3E4866;--muted
        f".sub{{fill:var(--muted);font:400 14px {FONT}}}"
        f".kpi{{fill:var(--ink);font:700 30px {FONT};letter-spacing:-.6px;font-variant-numeric:tabular-nums}}"
        f".kl{{fill:var(--muted);font:400 13px {FONT}}}"
-       f".ax{{fill:var(--muted);font:400 12px {FONT}}}"
+       f".ax{{fill:var(--muted);font:400 13px {FONT}}}"
        f".lg{{fill:var(--body);font:500 13.5px {FONT}}}"
        f".lp{{fill:var(--muted);font:400 13px {FONT};font-variant-numeric:tabular-nums}}"
        f".tag{{fill:var(--ink);font:600 12.5px {FONT}}}"
@@ -124,7 +124,7 @@ def lang_share(u):
 
 
 def activity(u):
-    W, H = 1200, 470
+    W, H = 880, 490
     cal = u["contributionsCollection"]["contributionCalendar"]
     days = [d for wk in cal["weeks"] for d in wk["contributionDays"]]
     weeks, months, last = [], [], None
@@ -178,7 +178,7 @@ def activity(u):
     b.append(f'<line x1="44" x2="{W-44}" y1="338" y2="338" stroke="var(--line)"/>')
     b.append(f'<text class="h2" style="font-size:17px" x="44" y="378">Langages</text>')
     langs = lang_share(u)
-    lx0, lx1, ly = 170, W - 44, 366
+    lx0, lx1, ly = 150, W - 44, 367
     b.append(f'<rect x="{lx0}" y="{ly}" width="{lx1-lx0}" height="12" rx="6" fill="var(--track)"/>')
     b.append(f'<clipPath id="lc"><rect x="{lx0}" y="{ly}" width="{lx1-lx0}" height="12" rx="6"/></clipPath><g clip-path="url(#lc)">')
     x = lx0
@@ -188,13 +188,15 @@ def activity(u):
         x += w
     b.append('</g>')
     tw = lambda t, k: sum((k * 1.25 if c.isupper() or c in "+#" else k) for c in t) + 4
-    x = lx0
+    x, yl = lx0, 414
     for i, (name, p) in enumerate(langs):
         label = f"{p:.0f} %"
         nw = tw(name, 7.4)
-        b.append(f'<g class="in" style="animation-delay:{.6 + i*.12:.2f}s"><circle cx="{x+5}" cy="414" r="5" fill="var(--l{i})"/>'
-                 f'<text class="lg" x="{x+16}" y="419">{e(name)}</text>'
-                 f'<text class="lp" x="{x + 22 + nw:.0f}" y="419">{label}</text></g>')
+        if x + 22 + nw + len(label) * 7.4 > W - 44:
+            x, yl = lx0, yl + 26
+        b.append(f'<g class="in" style="animation-delay:{.6 + i*.12:.2f}s"><circle cx="{x+5}" cy="{yl}" r="5" fill="var(--l{i})"/>'
+                 f'<text class="lg" x="{x+16}" y="{yl+5}">{e(name)}</text>'
+                 f'<text class="lp" x="{x + 22 + nw:.0f}" y="{yl+5}">{label}</text></g>')
         x += 22 + nw + len(label) * 7.4 + 30
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
             f'aria-label="Activité GitHub : {total} contributions sur 12 mois, {repos} dépôts"><style>{CSS}</style>{"".join(b)}</svg>')

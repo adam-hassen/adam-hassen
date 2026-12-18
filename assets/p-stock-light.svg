@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="212" viewBox="0 0 880 212" role="img" aria-label="Données boursières et sentiment : Chaque soir de semaine : cours de 8 actifs, indicateurs techniques, articles de presse et score de sentiment FinBERT, publiés sur Hugging Face. 8 actifs suivis, 5 j / 7 mise à jour automatique"><defs></defs><style>
+
+
+
+.card{fill:#FFFFFF;stroke:#E1E6EF}
+.h1{fill:#0F172A;font:700 44px -apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-1px}
+.h2{fill:#0F172A;font:650 22px -apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.2px}
+.h3{fill:#0F172A;font:650 16px -apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
+.lead{fill:#2F5BEA;font:600 19px -apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
+.body{fill:#3B4563;font:400 15.5px -apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
+.small{fill:#6B7592;font:400 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
+.kick{fill:#2F5BEA;font:600 13.5px -apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
+.mono{fill:#2F5BEA;font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.num{fill:#0F172A;font:700 28px -apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.in{opacity:0;animation:in .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes show{to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}.pulse{opacity:0!important}}
+.arrow{opacity:.55}</style><rect class="card" x=".5" y=".5" width="879" height="211" rx="16"/><g class="in"><text class="kick" x="32" y="40">Data engineering et NLP</text><text class="h2" x="32" y="72">Données boursières et sentiment</text></g><text class="body in" style="animation-delay:.08s" x="32" y="102">Chaque soir de semaine : cours de 8 actifs, indicateurs</text><text class="body in" style="animation-delay:.08s" x="32" y="124">techniques, articles de presse et score de sentiment</text><text class="body in" style="animation-delay:.08s" x="32" y="146">FinBERT, publiés sur Hugging Face.</text><text class="small in" style="animation-delay:.15s" x="32" y="182"><tspan style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#2F5BEA">stock-auto-update</tspan>   Python, FinBERT, yfinance</text><line x1="576" x2="576" y1="28" y2="184" stroke="#E1E6EF"/><g class="in" style="animation-delay:0.20s"><text class="num" x="604" y="67">8</text><text class="small" x="604" y="89">actifs suivis</text></g><g class="in" style="animation-delay:0.32s"><text class="num" x="604" y="153">5 j / 7</text><text class="small" x="604" y="175">mise à jour automatique</text></g><path class="arrow" d="M844 30l8-8m0 0h-7m7 0v7" fill="none" stroke="#6B7592" stroke-width="1.6" stroke-linecap="round"/></svg>
