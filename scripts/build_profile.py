@@ -156,7 +156,7 @@ def header():
             f'<rect x="0" y="0" width="{W}" height="{H}" fill="url(#wash2)"/>',
             '</g>',
             f'<text class="h1 in" x="54" y="118">Adam Hassen</text>',
-            f'<text class="role in" style="animation-delay:.15s" x="56" y="160">Data Scientist et ingénieur IHM en formation</text>',
+            f'<text class="role in" style="animation-delay:.15s" x="56" y="160">Élève ingénieur en Data Science et IA</text>',
             f'<text class="body in" style="animation-delay:.3s;font-size:16.5px" x="56" y="204">Double diplôme d\'ingénieur ESPRIT et ENSIM, Le Mans Université.</text>',
             f'<text class="body in" style="animation-delay:.4s;font-size:16.5px" x="56" y="230">Je cherche un stage de fin d\'études de 6 mois en Data et IA.</text>',
             f'<line x1="56" x2="660" y1="256" y2="256" stroke="var(--line)" class="in" style="animation-delay:.6s"/>',
@@ -172,7 +172,7 @@ def header():
             f'<circle class="pulse late" cx="{ex:.1f}" cy="{ey:.1f}" r="4.5" fill="none" stroke="var(--acc2)" stroke-width="1.5" style="animation:pulse 2.2s ease-out 3.3s infinite"/>',
             f'<text class="small in" style="animation-delay:2.5s" x="{sx-10:.1f}" y="{gy0-24}" text-anchor="end">historique</text>',
             f'<text class="small in" style="animation-delay:2.8s;fill:var(--acc2)" x="{sx+10:.1f}" y="{gy0-24}">prévision</text>']
-    write("header.svg", svg(W, H, "".join(body), "Adam Hassen, Data Scientist et ingénieur IHM en formation. Stage de fin d'études de 6 mois en Data et IA, disponible en mars 2027.", css, defs))
+    write("header.svg", svg(W, H, "".join(body), "Adam Hassen, élève ingénieur en Data Science et IA. Stage de fin d'études de 6 mois en Data et IA, disponible en mars 2027.", css, defs))
 
 
 # ─────────────────────────────── PARCOURS ───────────────────────────────
@@ -309,6 +309,144 @@ PROJECTS = [
 ]
 
 
+# ─────────────────────── ÉCOSYSTÈME ASSURIA (schéma qui relie les dépôts) ───────────────────────
+def ecosystem():
+    W, H = 1200, 590
+    css = (".edge{fill:none;stroke:var(--line);stroke-width:1.6}"
+           ".flow{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-out forwards}"
+           ".node{fill:var(--card);stroke:var(--line)}"
+           ".repo{fill:var(--chip);stroke:var(--acc);stroke-width:1.4}"
+           ".rt{fill:var(--ink);font:650 15px " + SANS + "}"
+           ".rs{fill:var(--muted);font:400 12.5px " + SANS + "}"
+           ".mono{fill:var(--acc);font:600 12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}"
+           ".num{fill:var(--ink);font:700 28px " + SANS + ";letter-spacing:-.6px;font-variant-numeric:tabular-nums}"
+           ".pk{opacity:0;animation:show .3s ease-out 1.6s forwards}")
+    b = [f'<rect class="card" x=".5" y=".5" width="{W-1}" height="{H-1}" rx="18"/>',
+         f'<rect class="top" x="44" y=".5" width="96" height="3" rx="1.5" fill="var(--acc)"/>',
+         '<g class="in"><text class="kick" x="44" y="50" style="fill:var(--acc)">Projet principal, ENSIM 5e année, en cours</text>'
+         '<text class="h2" style="font-size:27px" x="44" y="86">AssurIA, IA générative pour l\'assurance auto et moto</text></g>',
+         '<text class="body in" style="animation-delay:.1s" x="44" y="116">Équipe de trois, encadrée par Meysam Shamsi. Trois dépôts reliés : la collecte, les données prêtes et mon petit modèle fine-tuné.</text>']
+
+    def box(x, y, w, h, title, sub, repo=None, d=0):
+        cls = "repo" if repo else "node"
+        s = f'<g class="in" style="animation-delay:{d:.2f}s"><rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="10"/>'
+        ty = y + 24
+        if repo:
+            s += f'<text class="mono" x="{x+14}" y="{ty}">{e(repo)}</text>'
+            ty += 22
+        s += f'<text class="rt" x="{x+14}" y="{ty}">{e(title)}</text>'
+        for j, l in enumerate(sub):
+            s += f'<text class="rs" x="{x+14}" y="{ty + 20 + j*18}">{e(l)}</text>'
+        return s + '</g>'
+
+    # colonne 1 : sources
+    srcs = [("Fiches IPID", ["61 assureurs, 9 pays"]), ("Sinistres publics", ["7 jeux, 6 pays"]), ("Prix relevés", ["statistiques de marché"])]
+    sy = [160, 246, 332]
+    for (t, s), y in zip(srcs, sy):
+        b.append(box(44, y, 200, 70, t, s, d=.2))
+    # colonne 2 : assuria-donnees
+    b.append(box(300, 206, 240, 132, "Collecte et nettoyage", ["harmonise et fusionne", "relancé chaque lundi"], repo="assuria-donnees", d=.45))
+    # colonne 3 : assuria-projet + Neon
+    b.append(box(596, 186, 240, 112, "Données prêtes", ["rangées par objectif"], repo="assuria-projet", d=.7))
+    b.append(f'<g class="in" style="animation-delay:.8s"><ellipse cx="716" cy="338" rx="66" ry="9" class="node"/>'
+             '<path d="M650 338v34a66 9 0 0 0 132 0v-34" class="node"/>'
+             '<text class="rt" style="font-size:13.5px" x="716" y="370" text-anchor="middle">Neon Postgres</text></g>')
+    # colonne 4 : services
+    outs = [("1. Recommandation d'offres", ["profil de l'assuré + comparaison"]),
+            ("2. Conseiller RAG", ["cite la clause exacte du contrat"]),
+            ("3. Coût des sinistres", ["ML classique contre LLM hybrides"])]
+    oy = [150, 270, 346]
+    b.append(box(892, 150, 264, 108, outs[0][0], outs[0][1], d=.95))
+    b.append(f'<g class="in" style="animation-delay:1.05s"><rect class="repo" x="906" y="214" width="236" height="34" rx="8"/>'
+             '<text class="mono" x="918" y="236">assuria-profil-slm</text>'
+             '<text class="rs" x="1130" y="236" text-anchor="end">fine-tuning</text></g>')
+    b.append(box(892, 270, 264, 64, outs[1][0], outs[1][1], d=1.05))
+    b.append(box(892, 346, 264, 64, outs[2][0], outs[2][1], d=1.15))
+
+    # liaisons (courbes) + paquets de données qui circulent
+    def link(x1, y1, x2, y2, d, dur):
+        mx = (x1 + x2) / 2
+        p = f"M{x1},{y1} C{mx},{y1} {mx},{y2} {x2},{y2}"
+        return (f'<path class="edge" d="{p}"/><path class="flow" pathLength="1" style="animation-delay:{d:.2f}s" d="{p}"/>'
+                f'<circle class="pk" r="3.2" fill="var(--acc2)"><animateMotion dur="{dur}s" begin="{d+.9:.1f}s" repeatCount="indefinite" path="{p}"/></circle>')
+    links = [(244, 195, 300, 250, .3, 2.2), (244, 281, 300, 272, .35, 2.0), (244, 367, 300, 296, .4, 2.4),
+             (540, 272, 596, 242, .6, 1.8), (716, 298, 716, 329, .75, 1.4),
+             (836, 230, 892, 196, .9, 1.9), (836, 252, 892, 302, .95, 2.1), (836, 274, 892, 378, 1.0, 2.3)]
+    edges = "".join(link(*l) for l in links)
+    b.insert(4, edges)  # sous les boîtes
+
+    # bande de chiffres
+    b.append(f'<line x1="44" x2="{W-44}" y1="436" y2="436" stroke="var(--line)"/>')
+    stats = [("104", "offres réelles analysées"), ("100 008", "profils d'assurés simulés"),
+             ("8 471", "passages indexés pour le RAG"), ("269 730", "sinistres réels de 6 pays")]
+    colw = (W - 88) / 4
+    for i, (n, l) in enumerate(stats):
+        x = 44 + i * colw
+        b.append(f'<g class="in" style="animation-delay:{1.2 + i*.12:.2f}s"><text class="num" x="{x}" y="488">{n}</text>'
+                 f'<text class="rs" style="font-size:13.5px" x="{x}" y="512">{e(l)}</text></g>')
+    b.append(chips(44, 540, ["Python", "Qwen 2.5", "LoRA", "RAG", "Ollama", "PostgreSQL", "Streamlit", "GitHub Actions"], 1.5))
+    css += ".top{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:grow 1s cubic-bezier(.3,0,.2,1) .1s forwards}"
+    write("assuria.svg", svg(W, H, "".join(b),
+          "AssurIA : sources publiques, collecte (assuria-donnees), données prêtes (assuria-projet, Neon Postgres) et trois services : recommandation d'offres avec un petit LLM fine-tuné (assuria-profil-slm), conseiller RAG, prédiction du coût des sinistres.", css))
+
+
+# ─────────────────────── CARTES DE PROJETS DATA (avec chiffres) ───────────────────────
+def data_card(fname, color, kicker, title, repo, desc, metrics, tech):
+    W, H = 590, 330
+    light, dark = color
+    lines = wrap(desc, 62)
+    css = (f":root{{--k:{light}}}@media (prefers-color-scheme:dark){{:root{{--k:{dark}}}}}"
+           ".top{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:grow 1s cubic-bezier(.3,0,.2,1) .1s forwards}"
+           ".mono{fill:var(--muted);font:500 12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}"
+           ".num{fill:var(--ink);font:700 26px " + SANS + ";letter-spacing:-.5px;font-variant-numeric:tabular-nums}"
+           ".ml{fill:var(--muted);font:400 12.5px " + SANS + "}")
+    b = [f'<rect class="card" x=".5" y=".5" width="{W-1}" height="{H-1}" rx="16"/>',
+         f'<rect class="top" x="28" y=".5" width="64" height="3" rx="1.5" fill="var(--k)"/>',
+         f'<g class="in"><text class="kick" x="28" y="44" style="fill:var(--k)">{e(kicker)}</text>'
+         f'<text class="mono" x="{W-28}" y="44" text-anchor="end">{e(repo)}</text>'
+         f'<text class="h2" x="28" y="76">{e(title)}</text></g>']
+    for j, l in enumerate(lines):
+        b.append(f'<text class="body in" style="animation-delay:.1s" x="28" y="{106 + j*22}">{e(l)}</text>')
+    my = 106 + len(lines) * 22 + 34
+    b.append(f'<line x1="28" x2="{W-28}" y1="{my-30}" y2="{my-30}" stroke="var(--line)"/>')
+    x = 28
+    for i, (n, l) in enumerate(metrics):
+        b.append(f'<g class="in" style="animation-delay:{.25 + i*.12:.2f}s"><text class="num" x="{x}" y="{my+4}">{e(n)}</text>'
+                 f'<text class="ml" x="{x}" y="{my+24}">{e(l)}</text></g>')
+        x += max(text_w(n, 26) * 1.05, text_w(l, 12.5)) + 40
+    b.append(chips(28, H - 48, tech, .4))
+    b.append(f'<path d="M{W-40} {H-40}l8-8m0 0h-7m7 0v7" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>')
+    write(fname, svg(W, H, "".join(b), f"{title} : {desc}", css))
+
+
+DATA_CARDS = [
+    ("data-profil-slm.svg", ("#2F5BEA", "#7C9CFF"), "IA générative, fine-tuning", "Profil de l'assuré par un petit LLM",
+     "assuria-profil-slm",
+     "Fine-tuning LoRA d'un Qwen 2.5 (0,5 à 1,5 milliard de paramètres) qui lit la conversation conseiller-client et sort un profil JSON. Une information jamais donnée reste vide : on mesure à part les inventions du modèle.",
+     [("6 000", "conversations d'entraînement"), ("28", "champs extraits")], ["Qwen 2.5", "LoRA", "MLX", "Ollama"]),
+    ("data-donnees.svg", ("#0E9F8F", "#3CCFBE"), "Data engineering", "Pipeline de données AssurIA",
+     "assuria-donnees",
+     "Collecte, nettoyage et fusion des sources européennes (CASdatasets, Mendeley, fiches IPID), simulateur de prix et dashboard Streamlit. Le tout est relancé chaque lundi par GitHub Actions.",
+     [("7", "jeux de sinistres fusionnés"), ("26 444", "sinistres détaillés")], ["Python", "Parquet", "Streamlit", "GitHub Actions"]),
+    ("data-trader.svg", ("#7C3AED", "#A78BFA"), "Finance quantitative", "Trader automatique",
+     "ensim-trader-adam",
+     "Décision toutes les 30 minutes sur un marché simulé : retour à la moyenne et modèle des cycles recalibré par moindres carrés. Testé par Monte-Carlo sur 300 marchés face à une classe de 20 traders.",
+     [("+81,4 %", "rendement médian"), ("R² > 0,98", "cycles retrouvés"), ("8,7 %", "drawdown médian")], ["Python", "NumPy", "Monte-Carlo", "GitHub Actions"]),
+    ("data-stock.svg", ("#C2410C", "#FB923C"), "Data engineering, NLP", "Données boursières et sentiment",
+     "stock-auto-update",
+     "Chaque soir de semaine : cours de 8 actifs, indicateurs techniques, articles de presse de deux API et score de sentiment FinBERT. Les jeux mis à jour sont publiés sur Hugging Face.",
+     [("8", "actifs suivis"), ("5 j/7", "mise à jour automatique")], ["Python", "FinBERT", "yfinance", "Hugging Face"]),
+    ("data-eeg.svg", ("#DB2777", "#F472B6"), "Machine learning sur signaux", "Charge cognitive du conducteur",
+     "EEG",
+     "Prétraitement des signaux EEG (filtres passe-bande et notch), 40 features par canal et par fenêtre de 10 s, normalisation par sujet puis classification de la charge cognitive (dataset CL-Drive).",
+     [("21", "conducteurs"), ("40", "features par canal")], ["Python", "SciPy", "scikit-learn", "Jupyter"]),
+    ("data-chatbot.svg", ("#0284C7", "#38BDF8"), "LLM et API", "Chatbot Telegram",
+     "Chatbot_Telegram",
+     "Bot Node.js relié à plusieurs API (météo, blagues, gestion de blagues perso) avec une IA conversationnelle Llama 3.3 70B servie par Groq.",
+     [("70 Md", "paramètres (Llama 3.3)")], ["Node.js", "Express", "Groq", "Llama 3.3"]),
+]
+
+
 # ─────────────────────────────── BOUTONS DE CONTACT ───────────────────────────────
 ICONS = {
     "mail": '<rect x="-9" y="-6.5" width="18" height="13" rx="2.5" fill="none" stroke="var(--k)" stroke-width="1.7"/>'
@@ -345,11 +483,12 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     button("btn-mail.svg", "mail", "adam.hassen941@gmail.com", primary=True)
     button("btn-linkedin.svg", "linkedin", "LinkedIn")
-    button("btn-hf.svg", "hf", "Hugging Face")
+    button("btn-hf.svg", "hf", "Portfolio Hugging Face")
     header()
     parcours()
-    for p in PROJECTS:
-        project(*p)
+    ecosystem()
+    for c in DATA_CARDS:
+        data_card(*c)
     print("Visuels générés dans", os.path.abspath(OUT))
 
 
