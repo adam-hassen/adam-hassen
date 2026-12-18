@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg"/><img src="./assets/header-light.svg" width="100%" alt="Adam Hassen, élève ingénieur en Data Science et IA. Double diplôme ESPRIT et ENSIM. Stage de fin d'études de 6 mois en Data et IA, disponible en mars 2027."/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/banniere-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/banniere-light.svg"/><img src="./assets/banniere-light.svg" width="100%" alt="Adam Hassen, élève ingénieur en Data Science et IA. Double diplôme ESPRIT et ENSIM. Stage de fin d'études de 6 mois en Data et IA, disponible en mars 2027."/></picture>
 
 <p align="center">
   <a href="mailto:adam.hassen941@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-mail-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="./assets/btn-mail-light.svg"/><img src="./assets/btn-mail-light.svg" height="44" alt="Écrire à adam.hassen941@gmail.com"/></picture></a>&nbsp;

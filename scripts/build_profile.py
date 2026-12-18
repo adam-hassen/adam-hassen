@@ -148,7 +148,7 @@ def header():
             f'<circle class="late" cx="{ex:.1f}" cy="{ey:.1f}" r="4.5" fill="var(--acc2)"/>',
             f'<text class="small in" style="animation-delay:2.4s" x="{sx-8:.1f}" y="{gy0-22}" text-anchor="end">historique</text>',
             f'<text class="small in" style="animation-delay:2.7s;fill:var(--acc2)" x="{sx+8:.1f}" y="{gy0-22}">prévision</text>']
-    write("header.svg", svg(W, H, "".join(body), "Adam Hassen, élève ingénieur en Data Science et IA. Double diplôme ESPRIT et ENSIM. Stage de fin d'études de 6 mois en Data et IA, disponible en mars 2027.", css, defs))
+    write("banniere.svg", svg(W, H, "".join(body), "Adam Hassen, élève ingénieur en Data Science et IA. Double diplôme ESPRIT et ENSIM. Stage de fin d'études de 6 mois en Data et IA, disponible en mars 2027.", css, defs))
 
 
 # ─────────────────────── ASSURIA : schéma qui relie les trois dépôts ───────────────────────
